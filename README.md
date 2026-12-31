@@ -1,64 +1,82 @@
-# CNAPP Dashboard – Front-End Trainee Assignment
+# CNAPP Dashboard
 
-A dashboard page where every category and widget comes from a JSON file. You can add, remove and search widgets, and the state is managed with Zustand.
+Front-end trainee assignment for AccuKnox. A dashboard page where the categories and widgets are loaded from a JSON file, and widgets can be added, removed and searched.
 
-**Live demo:** https://accuknox-dashboard-eta.vercel.app/
+Live: https://accuknox-dashboard-eta.vercel.app/
 
-## Features
+![Dashboard](docs/screenshots/dashboard.png)
 
-| Requirement | How it works |
-| --- | --- |
-| Dashboard built from JSON | `src/data/dashboard.json` holds the categories, and each category holds its widgets. The page renders whatever is in this file. |
-| Add / remove widgets | Click **+ Add Widget** on a category (or the top button), enter a widget name and text, and it is added to that category. |
-| Remove with cross icon | Every widget has an **×** icon that removes it from its category. |
-| Remove by unchecking | In the **Add Widget** panel, each tab (CSPM, CWPP, Image, Ticket) lists that category's widgets. Untick a widget and press **Confirm** to hide it, or tick it to bring it back. |
-| Search | The header search filters widgets on the dashboard. The search box in the panel searches the full list of widgets across all categories. |
-| Notifications | The bell icon shows a log of recent actions (widget added, removed, shown or hidden, dashboard reset) with an unread count, "Mark all read" and "Clear". |
-| Profile menu | The profile icon opens a menu with a widget summary, "Reset dashboard" and "Clear saved data". |
-| State management | Zustand store in `src/store/useDashboardStore.ts`. Changes are saved in localStorage, so they survive a page refresh. The refresh button resets to the JSON defaults. |
+## What it does
 
-## Tech stack
+- The whole dashboard is built from `src/data/dashboard.json`. Each category has a list of widgets.
+- Click "+ Add Widget" in a category, give the widget a name and some text, and it gets added to that category.
+- Each widget has an × button to remove it.
+- The Add Widget panel has a tab for each category (CSPM, CWPP, Image, Ticket). Unticking a widget there and pressing Confirm hides it. Ticking it brings it back.
+- The search bar in the header filters the widgets on the page. The search box in the panel searches all widgets across every category.
+- The bell icon shows recent changes (added, removed, reset). The profile icon has options to reset the dashboard or clear saved data.
+- Changes are saved in localStorage, so they stay after a refresh. The refresh button next to Add Widget resets everything back to the JSON.
 
-- React 19 + TypeScript
-- Vite
-- Zustand (state management)
+## Screenshots
+
+Add Widget panel
+
+![Add Widget panel](docs/screenshots/add-widget.png)
+
+Search
+
+![Search](docs/screenshots/search.png)
+
+Notifications
+
+![Notifications](docs/screenshots/notifications.png)
+
+Mobile
+
+<img src="docs/screenshots/mobile.png" alt="Mobile view" width="280" />
+
+## Tech used
+
+- React + TypeScript (Vite)
+- Zustand for state, with its persist middleware for localStorage
 - Tailwind CSS
-- Charts are plain SVG components, so there is no chart library
+- Charts are simple SVG components, no chart library
 
-## Run locally
+## Running it locally
 
-You need Node.js 18 or newer.
+Needs Node.js 18+.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Rumman963/accuknox-dashboard.git
 cd accuknox-dashboard
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5173.
+Open http://localhost:5173
 
-Other commands:
+To make a production build:
 
 ```bash
-npm run build     # production build in dist/
-npm run preview   # serve the production build
-npm run lint      # lint the code
+npm run build
+npm run preview
 ```
 
-## Project structure
+## Folder structure
 
 ```
 src/
-  data/dashboard.json        categories and widgets (the JSON config)
-  store/useDashboardStore.ts Zustand store: add, remove, show/hide, search, reset
+  data/dashboard.json        categories and widgets
+  store/useDashboardStore.ts Zustand store
   components/
-    Header.tsx               breadcrumb and global search
-    CategorySection.tsx      one category with its widgets and the Add Widget card
-    WidgetCard.tsx           a single widget card with the remove icon
-    AddWidgetDrawer.tsx      side panel: tabs, checkboxes, search, new widget form
-    charts/                  DonutChart and StackedBar (SVG)
-  App.tsx                    page layout
+    Header.tsx
+    CategorySection.tsx
+    WidgetCard.tsx
+    AddWidgetDrawer.tsx
+    NotificationMenu.tsx
+    ProfileMenu.tsx
+    charts/                  DonutChart, StackedBar
+  hooks/useClickOutside.ts
+  App.tsx
 ```
 
 ## JSON format
@@ -85,4 +103,6 @@ src/
 }
 ```
 
-Widget `type` can be `donut`, `bar`, `empty` (shows "No Graph data available!") or `text`. Widgets added from the UI are `text` widgets. `visible: false` means the widget is in the category list but hidden from the dashboard.
+Widget types: `donut`, `bar`, `empty` and `text`. Widgets added from the UI are saved as `text`. If `visible` is false, the widget is still listed in the Add Widget panel but not shown on the dashboard.
+
+Adding a new object to `categories` adds a new section and a new tab in the panel, no code changes needed.
