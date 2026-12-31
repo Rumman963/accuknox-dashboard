@@ -2,7 +2,7 @@
 
 A dashboard page where every category and widget comes from a JSON file. You can add, remove and search widgets, and the state is managed with Zustand.
 
-**Live demo:** _add your deployed link here_
+**Live demo:** https://accuknox-dashboard-eta.vercel.app/
 
 ## Features
 
