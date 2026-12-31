@@ -1,0 +1,118 @@
+{
+  "title": "CNAPP Dashboard",
+  "categories": [
+    {
+      "id": "cspm",
+      "name": "CSPM Executive Dashboard",
+      "shortName": "CSPM",
+      "widgets": [
+        {
+          "id": "cloud-accounts",
+          "name": "Cloud Accounts",
+          "type": "donut",
+          "visible": true,
+          "totalLabel": "Total",
+          "segments": [
+            { "label": "Connected", "value": 2, "color": "#4f6bed" },
+            { "label": "Not Connected", "value": 2, "color": "#d6e0fb" }
+          ]
+        },
+        {
+          "id": "cloud-account-risk",
+          "name": "Cloud Account Risk Assessment",
+          "type": "donut",
+          "visible": true,
+          "totalLabel": "Total",
+          "segments": [
+            { "label": "Failed", "value": 1689, "color": "#b91c1c" },
+            { "label": "Warning", "value": 681, "color": "#facc15" },
+            { "label": "Not available", "value": 36, "color": "#d1d5db" },
+            { "label": "Passed", "value": 7253, "color": "#16a34a" }
+          ]
+        },
+        {
+          "id": "compliance-score",
+          "name": "Compliance Score",
+          "type": "text",
+          "visible": false,
+          "text": "Overall CIS benchmark compliance is 78% across all connected cloud accounts."
+        }
+      ]
+    },
+    {
+      "id": "cwpp",
+      "name": "CWPP Dashboard",
+      "shortName": "CWPP",
+      "widgets": [
+        {
+          "id": "namespace-alerts",
+          "name": "Top 5 Namespace Specific Alerts",
+          "type": "empty",
+          "visible": true
+        },
+        {
+          "id": "workload-alerts",
+          "name": "Workload Alerts",
+          "type": "empty",
+          "visible": true
+        },
+        {
+          "id": "runtime-policies",
+          "name": "Runtime Policies",
+          "type": "text",
+          "visible": false,
+          "text": "42 KubeArmor policies applied, 3 in audit mode."
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "name": "Registry Scan",
+      "shortName": "Image",
+      "widgets": [
+        {
+          "id": "image-risk",
+          "name": "Image Risk Assessment",
+          "type": "bar",
+          "visible": true,
+          "total": 1470,
+          "totalLabel": "Total Vulnerabilities",
+          "segments": [
+            { "label": "Critical", "value": 9, "color": "#7f1d1d" },
+            { "label": "High", "value": 150, "color": "#dc2626" },
+            { "label": "Medium", "value": 836, "color": "#f59e0b" },
+            { "label": "Low", "value": 475, "color": "#fcd34d" }
+          ]
+        },
+        {
+          "id": "image-security",
+          "name": "Image Security Issues",
+          "type": "bar",
+          "visible": true,
+          "total": 2,
+          "totalLabel": "Total Images",
+          "segments": [
+            { "label": "Critical", "value": 2, "color": "#7f1d1d" },
+            { "label": "High", "value": 2, "color": "#dc2626" },
+            { "label": "Medium", "value": 1, "color": "#f59e0b" },
+            { "label": "Low", "value": 1, "color": "#d1d5db" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket Summary",
+      "shortName": "Ticket",
+      "widgets": [
+        {
+          "id": "open-tickets",
+          "name": "Open Tickets",
+          "type": "text",
+          "visible": false,
+          "text": "12 open tickets, 4 marked high priority."
+        }
+      ]
+    }
+  ]
+}
